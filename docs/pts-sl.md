@@ -67,4 +67,14 @@ Pri prevodu v slovenščino odpri »Poročilo in ročno ocenjevanje«. Izbira pr
 
 Seznam daje prednost tehničnim blokadam in pomenskim opozorilom, nato ocenam pod 90, izrazju in slogu. Namigi so namenjeni ročni presoji. Gumb za odpiranje v urejevalniku pripelje do izbranega odseka. Poročilo ne spreminja stanja potrditve ali pravil za izvoz PDF.
 
-Za vsak odsek vpiši vseh sedem ocen od 0 do 100. Uteži so navedene v 13. sklopu. Povprečje je aritmetična sredina ocen vseh vključenih odsekov. Če ocena manjka, je prikazan pomišljaj. Sprememba vsebine prekine veljavnost prejšnje ocene za spremenjeni odsek. Ocene so začasne. Preden zapreš opravilo, izvozi posnetek v JSON. Poročilo vsebuje identifikatorje, ocene in opozorila, ki lahko vsebujejo izraze iz dokumenta. Obravnavaj ga enako zaupno kot prevod. Uvoz ocen ni podprt.
+Za vsak odsek vpiši vseh sedem ocen od 0 do 100. Uteži so navedene v 13. sklopu. Povprečje je aritmetična sredina ocen vseh vključenih odsekov. Če ocena manjka, je prikazan pomišljaj. Sprememba vsebine prekine veljavnost prejšnje ocene za spremenjeni odsek. Od različice 1.2 lahko ocene shraniš tudi lokalno. Za prenos rezultatov izvozi posnetek v JSON. Poročilo vsebuje identifikatorje, ocene in opozorila, ki lahko vsebujejo izraze iz dokumenta. Obravnavaj ga enako zaupno kot prevod. Uvoz ocen ni podprt.
+
+## PTS-SL 1.2 · Primerjava in lokalne ocene
+
+**Uspešna preverjanja** prikazujejo delež uspešnih kontrol. En odsek prispeva največ eno kontrolo zaporedja tehničnih podatkov in po eno za vsak različen prednostni slovarski vnos. Kontrola upošteva vpisane oblike izraza. Ko ni ustreznih kontrol, odstotka ni. Rezultat dokumenta je razmerje vsot. Tudi 100 % lahko spremlja pomensko opozorilo ali blokada. Spreminjanje ocene ne vpliva na dovoljenje za izvoz PDF.
+
+Pri urejenem odseku sta prikazana prvotni predlog in trenutni prevod, vsak s svojimi kontrolami glede na isti izvirnik. Pogostost opozoril šteje odseke, pri katerih se pojavi posamezno sporočilo. Odstopanja od prednostnih izrazov so združena. Izvoz poročila vključuje primerjavo številčnih rezultatov in statistiko.
+
+**Shrani ocene lokalno** nadomesti prejšnji posnetek tega opravila v brskalniku. Ločeno izvozi tudi opravilo v JSON. Za obnovitev v istem profilu brskalnika in na istem spletnem naslovu odpri isti PDF, uvozi opravilo in izberi **Naloži ocene**. Vnosi trenutne seje za isti odsek in različico imajo prednost. Ob spremembi besedila ali revizije OCR se stara ocena ne prenese. Lokalna shramba vsebuje številčne vnose in digitalne odtise, brez besedila odsekov. Brisanje podatkov spletnega mesta odstrani tudi lokalne ocene.
+
+Za prihodnji lokalni model sta pripravljena tip LocalReviewer in funkcija localReviewInput. Prenos, izvajanje modela in spreminjanje potrditve niso vključeni.

@@ -51,7 +51,7 @@ export function GuidedTranslationReview({
       </label>
     </div>
     {targetLanguage === "sl" && <div>
-      <label>PTS-SL 1.1 · Profil dokumenta{" "}
+      <label>PTS-SL 1.2 · Profil dokumenta{" "}
         <select value={profile} onChange={event => setProfile(event.target.value as Profile)}>
           {Object.entries(profiles).map(([id, [label]]) => <option key={id} value={id}>{label}</option>)}
         </select>

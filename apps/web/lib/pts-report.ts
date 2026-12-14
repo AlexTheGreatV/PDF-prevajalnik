@@ -1,7 +1,8 @@
+import { checkText } from "./pts-checks";
 import { ptsHints, type Profile, type Priority } from "./pts-sl";
 import { createTranslationContentRevision } from "./translation-integrity";
 import { hasVisibleTranslationText, isTranslationUnitSegment } from "./translation-units";
-import type { TranslationSegment } from "./translation-types";
+import type { TranslationJob, TranslationSegment } from "./translation-types";
 
 export const criteria = [
   ["Pomen", 30], ["Tehnični podatki", 25], ["Izrazi", 15], ["Slovnica", 10],
@@ -21,9 +22,10 @@ export function score(values: readonly string[]) {
 
 export type Unit = Pick<TranslationSegment, "segment_id" | "page_number" | "block_type" | "source_text" |
   "edited_translation" | "translated_text" | "source_text_origin" | "accepted_ocr_source" | "status" |
-  "glossary_matches" | "current_qc">;
+  "glossary_matches" | "current_qc"> & Partial<Pick<TranslationSegment, "source_bbox">>;
 
-export function analyse(segments: Unit[], profile: Profile, language: string) {
+export function analyse(segments: Unit[], profile: Profile, language: string,
+  document?: Pick<TranslationJob, "document_identity" | "reviewed_unit_correction">) {
   const units = segments.filter(s => isTranslationUnitSegment(s) && s.status !== "skipped");
   const rows = units.flatMap(s => {
     if (!["translated", "reviewed"].includes(s.status) || !hasVisibleTranslationText(s.edited_translation)) return [];
@@ -39,8 +41,17 @@ export function analyse(segments: Unit[], profile: Profile, language: string) {
       if (qc.status === "blocked" && !hints.some(h => h.priority === "blocking"))
         hints.push({ priority: "blocking", message: "Tehnični pregled je blokiral odsek." });
     }
+    const context = {
+      document_sha256: document?.document_identity?.sha256 ?? "", record: document?.reviewed_unit_correction,
+      segment_id: s.segment_id, page_number: s.page_number, source_bbox: s.source_bbox, source_kind: s.source_text_origin,
+    };
+    const checks = checkText(s, s.edited_translation, context);
+    const changed = hasVisibleTranslationText(s.translated_text) && s.translated_text !== s.edited_translation;
+    const before = changed ? checkText(s, s.translated_text, context) : null;
+    if (checks.technical === false && !hints.some(h => h.priority === "blocking"))
+      hints.push({ priority: "meaning", message: "Preverite razliko v tehničnih podatkih glede na izvirnik." });
     hints.sort((a,b) => order.indexOf(a.priority) - order.indexOf(b.priority));
-    return [{ segment: s, revision, hints }];
+    return [{ segment: s, revision, hints, checks, before }];
   });
   return { total: units.length, rows };
 }

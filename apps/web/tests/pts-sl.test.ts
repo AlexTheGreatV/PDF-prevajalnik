@@ -84,3 +84,34 @@ const changed = rankReport(analyse([{...blocked, edited_translation: "Pokrovček
 assert.equal(changed.rated, 0);
 assert.equal(changed.rows[0].hints.length, 0);
 assert.equal(rankReport(analyse([], "GENERAL", "en"), ratings).mean, null);
+
+import { checkText, frequencies, localReviewInput } from "../lib/pts-checks";
+import { ratingKey, readRatings, saveRatings } from "../lib/pts-storage";
+
+const measured = { ...unit, source_text: "Use 25 mm.", translated_text: "Uporabite 22 mm.", edited_translation: "Uporabite 25 mm." };
+const compared = analyse([measured], "TECHNICAL", "en").rows[0];
+assert.equal(compared.before?.percent, 0);
+assert.equal(compared.checks.percent, 100);
+assert.equal(checkText(unit, "Pokrov").percent, null);
+assert.equal(checkText(unit, "Pokrov 42 mm").percent, 0);
+const preferred = { ...matches[0], glossary_id: "1", matched_text: "sensor", origin: "user" as const };
+assert.equal(checkText({ ...unit, source_text: "sensor", glossary_matches: [preferred, preferred] }, "tipala").total, 1);
+assert.equal(checkText({ ...unit, source_text: "sensor", glossary_matches: [preferred] }, "tipala").percent, 100);
+assert.equal(frequencies([...example.rows, ...example.rows])[0][1], 2);
+assert.deepEqual(Object.keys(localReviewInput(unit, "GENERAL", "en")), ["source", "translation", "profile", "language"]);
+
+async function storageTest() {
+  const values = new Map<string,string>();
+  const store = { getItem: (key:string) => values.get(key) ?? null,
+    setItem: (key:string, value:string) => values.set(key, value) };
+  const key = await ratingKey("pdf", "created", "en");
+  const rows = [{ ...compared, values: full }];
+  await saveRatings(store, key, rows);
+  assert.ok(!values.get(key)?.includes("Uporabite"));
+  assert.equal((await readRatings(store, key, rows)).size, 1);
+  assert.equal((await readRatings(store, key, [{...rows[0], revision:"changed"}])).size, 0);
+  assert.equal((await readRatings(store, await ratingKey("pdf2", "created", "en"), rows)).size, 0);
+  store.setItem(key, "broken");
+  await assert.rejects(readRatings(store, key, rows));
+}
+void storageTest().catch(error => { console.error(error); process.exitCode = 1; });
