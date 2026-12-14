@@ -1,3 +1,6 @@
+import { containsPreferredTerm } from "./glossary";
+import type { GlossaryMatch } from "./translation-types";
+
 // Advisory checks only. The reviewer resolves meaning in context.
 export const profiles = {
   TECHNICAL: ["Tehnični opis", 25], INSTRUCTION: ["Navodila", 20],
@@ -7,7 +10,8 @@ export const profiles = {
 } as const;
 export type Profile = keyof typeof profiles;
 
-export function ptsReview(source: string, target: string, profile: Profile, language: string) {
+export function ptsReview(source: string, target: string, profile: Profile, language: string,
+  matches: readonly Pick<GlossaryMatch, "mode" | "source_term" | "target_term" | "target_forms">[] = []) {
   const hints: string[] = [];
   if (!target.trim()) return hints;
   const sl = target.toLowerCase();
@@ -16,7 +20,35 @@ export function ptsReview(source: string, target: string, profile: Profile, lang
     hints.push("Preverite dolžino povedi. Priporočena meja je " + max + " besed.");
   if (max && /izvesti preverjanje|opraviti preverjanje/u.test(sl))
     hints.push("Če pomen ostane enak, uporabite »preveriti«.");
+  // Use only terms already selected for this segment, including registered inflections.
+  const seen = new Set<string>();
+  for (const match of matches) {
+    if (match.mode !== "preferred" || !match.target_term.trim()) continue;
+    const label = "Preverite izraz »" + match.source_term + "«. Prednostni prevod je »" + match.target_term + "«.";
+    if (!seen.has(label) && !containsPreferredTerm(target, match.target_term, match.target_forms)) {
+      seen.add(label);
+      hints.push(label);
+    }
+  }
   if (!/^(en(-.*)?|auto)$/i.test(language)) return hints;
+  const en = source.replace(/\s+/g, " ").trim();
+  const negative = /(?<!\p{L})(?:ne|ni|niso|nima\p{L}*|nikoli|brez|prepovedan\p{L}*|nedovoljen\p{L}*|neprimer\p{L}*)(?!\p{L})/u;
+  if (/\b(?:(?:do|does|is|are|should|can) not(?! only)|cannot|never|not (?:suitable|permitted|allowed|recommended|compatible|required))\b/i.test(en) && !negative.test(sl))
+    hints.push("Preverite, ali je v prevodu ohranjeno zanikanje.");
+  if (/\bunless\b/i.test(en) && !/(?:razen|izjem\p{L}*)[,]?\s+(?:če|kadar)|če[^.!?]*?(?<!\p{L})(?:ne|ni|niso)(?!\p{L})/u.test(sl))
+    hints.push("Preverite izjemo (unless). Ali je ohranjen pomen »razen če«?");
+  if (/\bif\b/i.test(en) && !/\bonly if\b/i.test(en)
+    && !/(?<!\p{L})(?:če|kadar|kolikor|ob|pri)(?!\p{L})|v primeru|po potrebi/u.test(sl))
+    hints.push("Preverite, ali je pogoj (if) ostal v prevodu.");
+  if (/\b(?:except(?: for)?|with the exception of)\b/i.test(en)
+    && !/(?<!\p{L})(?:razen|izjem\p{L}*|izvzet\p{L}*|izključ\p{L}*)(?!\p{L})/u.test(sl))
+    hints.push("Preverite, ali je v prevodu navedena izjema.");
+  if (/\bwithout\b/i.test(en) && !negative.test(sl))
+    hints.push("Preverite morebitni izpust omejitve (without).");
+  const sentences = (text: string) => text.split(/[.!?]+\s+/u)
+    .filter(part => (part.match(/\p{L}+/gu)?.length ?? 0) >= 3).length;
+  if (en.length >= 60 && sl.length < en.length * 0.6 && sentences(en) > sentences(sl))
+    hints.push("Prevod je občutno krajši in ima manj povedi. Preverite morebitni izpust.");
   if (/\bmust\s+not\b/i.test(source) && !/\bne sme\w*|\bprepovedan|ni dovoljeno/u.test(sl))
     hints.push("Preverite prepoved (must not). Izraz »ni treba« pomeni, da dejanje ni obvezno.");
   if (/\bneed\s+not\b/i.test(source) && /\bne sme|\bprepovedan/u.test(sl))
@@ -29,7 +61,7 @@ export function ptsReview(source: string, target: string, profile: Profile, lang
     hints.push("Preverite spodnjo mejo. Mejna vrednost je vključena.");
   if (/\bat most\s+\d/i.test(source) && !/\bnajveč(?!\p{L})|≤|ne več kot/u.test(sl))
     hints.push("Preverite zgornjo mejo (at most). Mejna vrednost je vključena.");
-  if (/\bonly if\b/i.test(source) && !/(samo|le|zgolj|izključno)\s+(takrat,?\s+)?če/u.test(sl))
+  if (/\bonly if\b/i.test(en) && !/(?<!\p{L})(samo|le|zgolj|izključno)\s+(takrat,?\s+|v primeru,\s+)?(če|kadar)/u.test(sl))
     hints.push("Preverite, ali je ohranjena omejitev »samo če«.");
   return hints;
 }

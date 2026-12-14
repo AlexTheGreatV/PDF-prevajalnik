@@ -27,7 +27,7 @@ export function GuidedTranslationReview({
 }) {
   const [profile, setProfile] = useState<Profile>("TECHNICAL");
   const hints = targetLanguage === "sl"
-    ? ptsReview(segment.source_text, segment.edited_translation, profile, sourceLanguage) : [];
+    ? ptsReview(segment.source_text, segment.edited_translation, profile, sourceLanguage, segment.glossary_matches) : [];
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 
   useEffect(() => {
