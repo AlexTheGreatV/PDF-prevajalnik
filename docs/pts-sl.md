@@ -1,0 +1,62 @@
+# PTS-SL 1.0 | Poenostavljena tehnična slovenščina
+
+12. 12. 2026 · Interna pravila za MOJ SSKJ in pregled prevodov PDF
+
+Pri prevodu ohrani pomen in podatke. Pri lekturi brez izvirnika presojaj le slovensko besedilo. Ugotovitve zapiši ločeno od prevoda. Spodnje zahteve opisujejo tudi ročne preglede. Samodejni pregled pokriva le del pravil.
+
+## 1. Dolžina povedi
+Štej besede v tekočem besedilu. Za opozorila je cilj 12 besed, za navodila 15, za tehnične opise 20 in kataloge 25. Preglej povedi nad 20, 20, 25 oziroma 30 besedami. Izvzemi tabele, kode in naslove. Poved lahko ostane daljša, če tako ohraniš obseg pogoja ali izjeme.
+
+## 2. Zaporedje
+Vsako zaporedno dejanje praviloma izrazi v svoji povedi. Sočasna dejanja poveži. Ohrani vrstni red, sklice in številke korakov. Znotraj ene oštevilčene točke lahko napišeš več povedi.
+
+## 3. Jedrnatost
+»Izvesti preverjanje« skrajšaj v »preveriti«, kadar gre za isto dejanje. Ohrani strokovne izraze, količinske omejitve in poudarke. Ne uporabljaj slepih zamenjav.
+
+## 4. Navodilo ali stanje
+Uporabnika nagovori neposredno z velelnikom, kadar je izvajalec znan. »Podlaga mora biti suha« je pogoj. »Posušite podlago« nalaga dodatno dejanje. Ohraniti je treba tudi odgovornost izrecno imenovanega izvajalca.
+
+## 5. Doslednost izrazov
+Za isti pojem uporabljaj isti potrjeni izraz v ustrezni slovnični obliki. Pri »heating mat« preveri izvedbo in naziv izdelka. Grelne mreže in grelne preproge ne poenoti brez potrditve. Pri različnih pomenih vodi ločene vnose.
+
+## 6. Obveznost
+Razlikuj med zahtevo, prepovedjo, dovoljenjem, možnostjo in priporočilom. »Must not« praviloma pomeni »ne sme«, »need not« pa »ni treba«. Pri »may« preveri, ali gre za dovoljenje ali negotovost. Ohraniti je treba tudi stopnjo opozorila.
+
+## 7. Dvoumnost
+Če je jasno, na kaj se zaimek nanaša, po potrebi ponovi samostalnik. Če ni jasno, ali se navodilo nanaša na tipalo ali termostat, preveri sobesedilo. Ob nerešljivi dvoumnosti označi mesto za pregled in ne ugibaj.
+
+## 8. Tehnični podatki
+Primerjaj vrednosti skupaj z lastnostjo, izdelkom in enoto v isti vrstici ali celici. Preveri še predznake, tolerance, meje, decimalna mesta, eksponente, čas, garancije, kemijske formule, modele in standarde. Dovoli »1.50 mm → 1,50 mm«. Ne spreminjaj oznak različic ali kod. Preveri tudi zamenjani vrednosti med vrsticama.
+
+## 9. Celovitost
+Za vsako trditev poišči ustreznico v obe smeri. »For indoor use« pomeni »za uporabo v notranjih prostorih«. Dodatek »suhih« bi omejil uporabo. Ohrani opombe, izjeme, naslove in opozorila.
+
+## 10. Logične povezave
+Posebej primerjaj pred in po, dokler ne, razen če, samo če, in oziroma ali, najmanj in največ. »At least 5 mm« vključuje 5 mm, »več kot 5 mm« jih izključuje. Ob delitvi povedi preveri, na katera dejanja se nanaša pogoj.
+
+## 11. Profil posameznega odseka
+Izberi glede na namen odseka. SAFETY varuje opozorila, INSTRUCTION zaporedje dejanj, TECHNICAL strokovno natančnost, LEGAL pravne učinke, CATALOGUE opis izdelka, MARKETING ton sporočila, GENERAL naravno rabo. Pri PROOFREAD ohrani avtorjev slog in uporabi omejitve glede na zvrst. Za pravna, splošna in oglasna besedila ni privzete omejitve dolžine. Opozorilo v katalogu obravnavaj kot SAFETY.
+
+## 12. Potek pregleda
+Določi profil, zaščiti podatke, prevedi, uskladi izraze, poenostavi in lektoriraj. Nato ponovno primerjaj z izvirnikom in preveri postavitev. Če popravka ne moreš preveriti, ga prepusti človeku. Pripomb ne vnašaj v izvoženi PDF.
+
+## 13. Poskusno ocenjevanje
+Pri ročnem poskusu vsako področje oceni od 0 do 100 in izračunaj tehtano povprečje. Uteži v odstotkih so pomen 30, tehnični podatki 25, izrazi 15, slovnica 10, pravopis 10, jasnost 5 in slog 5. Ob manjkajoči oceni ne prikazuj skupnega rezultata. Pod 80 ponovno prevedi, od 80 do pod 90 zahtevaj pregled, od 90 do pod 95 ga priporoči, od 95 do pod 98 je ocena zelo dobra, od 98 dalje je primer primeren za ocenjevanje morebitne prihodnje avtomatizacije. Do umeritve na ročno ocenjenem vzorcu nobena ocena ne sproži potrditve. Ocena ni verjetnost pravilnosti.
+
+## 14. Obravnava napak
+- Kritične po potrditvi napake so meaning_changed, number_mismatch, unit_mismatch, negation_changed, modality_changed, condition_lost, content_added in content_missing. Zahtevaj popravek in ponovni pregled ne glede na rezultat.
+- Pomembni sta term_inconsistent in ambiguous_reference. Zahtevaj presojo v sobesedilu.
+- Opozorila so literal_translation, sentence_too_long in multiple_instructions. Slogovna namiga sta passive_voice in redundant_words.
+- V poročilu navedi mesto, izvirnik, sporni del, razlog in predlog. Samodejni sum loči od potrjene napake.
+
+## 15. Prileganje v PDF
+Najprej poskusi naravni prevod, nato jedrnatega in šele nato prostorsko prilagojenega. Vsako različico znova primerjaj z izvirnikom. Ne izpuščaj podatkov. Ohrani geometrijo celic, slike in omejitve pisave. Ob prelivanju zahtevaj pregled.
+
+## 16. Slovar
+Shrani pojem, jezikovni par, področje, znamko, izraz, morebitno odsvetovano različico, vir, stanje in revizijo. Nov vnos je predlog. Šele izrecna potrditev omogoči uporabo pri prihodnjih prevodih. Ne izmišljaj podatkov o potrditvi in ne spreminjaj preteklih prevodov.
+
+## 17. Prednost pravil
+Najprej varuj pomen in varnost, nato podatke in pogoje. Sledijo uporabnikova terminologija, strokovni viri, slovnica in pravopis, naravna raba, poenostavljanje, slog ter prileganje. Če potrjeni izraz označuje napačen izdelek, izpostavi neskladje in zahtevaj presojo.
+
+## Podlaga in obseg
+[ASD-STE100, izdaja 9, pravili 5.1 in 5.2](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf#page=87) sta izhodišče za kratka navodila in izjemo za sočasna dejanja. Slovenski pragovi, profili, oznake in uteži so interne odločitve. Pri jezikovnih vprašanjih uporabi obstoječa navodila MOJ SSKJ. Navajaj samo dejansko preverjene vire.

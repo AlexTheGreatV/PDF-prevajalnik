@@ -459,6 +459,8 @@ export function TranslationWorkspace({ analysis, ocrItems, sourceFile, mode, mis
           {isTranslationMemorySnapshotStale(job, translationMemoryHash) && <p className="translation-warning">Prevajalski spomin je bil po pripravi opravila spremenjen. Odprti prevodi ostajajo nespremenjeni; nov posnetek se uporabi šele ob izrecni ponovni pripravi.</p>}
           {mode === "simple" && guidedSegment && <GuidedTranslationReview
             segment={guidedSegment}
+            sourceLanguage={job.source_language}
+            targetLanguage={job.target_language}
             sourceWarning={nativeSourceReviewWarning(guidedSegment, ocrItems)}
             position={guidedReviewIndex % reviewableSegments.length + 1}
             total={reviewableSegments.length}

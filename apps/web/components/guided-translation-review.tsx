@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
+import { profiles, ptsReview, type Profile } from "../lib/pts-sl";
 import { sourceAwareQcLabel } from "../lib/ocr-review";
 import type { TranslationSegment } from "../lib/translation-types";
 
 export function GuidedTranslationReview({
-  segment,
+  segment, sourceLanguage, targetLanguage,
   sourceWarning,
   position,
   total,
@@ -15,6 +16,8 @@ export function GuidedTranslationReview({
   onNext,
 }: {
   segment: TranslationSegment;
+  sourceLanguage: string;
+  targetLanguage: string;
   sourceWarning?: string | null;
   position: number;
   total: number;
@@ -22,6 +25,9 @@ export function GuidedTranslationReview({
   onReview: () => void;
   onNext: () => void;
 }) {
+  const [profile, setProfile] = useState<Profile>("TECHNICAL");
+  const hints = targetLanguage === "sl"
+    ? ptsReview(segment.source_text, segment.edited_translation, profile, sourceLanguage) : [];
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 
   useEffect(() => {
@@ -43,6 +49,16 @@ export function GuidedTranslationReview({
         <textarea ref={textareaRef} value={segment.edited_translation} onChange={(event) => onEdit(event.target.value)} />
       </label>
     </div>
+    {targetLanguage === "sl" && <div>
+      <label>PTS-SL 1.0 · Profil pregleda{" "}
+        <select value={profile} onChange={event => setProfile(event.target.value as Profile)}>
+          {Object.entries(profiles).map(([id, [label]]) => <option key={id} value={id}>{label}</option>)}
+        </select>
+      </label>
+      {hints.length > 0 && <ul aria-label="Namigi za ročni pregled">
+        {hints.map(hint => <li key={hint}>{hint}</li>)}
+      </ul>}
+    </div>}
     <p className="translation-origin">Izvor prevoda: {translationOriginLabel(segment)}</p>
     <div className="translation-state-grid" aria-label="Stanje pregleda in kakovosti">
       <span><strong>Uporabniški pregled</strong>{segment.status === "reviewed" ? segment.review_state?.origin === "local_user_action" ? "Uporabniško potrjeno" : "Potrditev neznanega izvora" : "Ni potrjeno"}</span>
