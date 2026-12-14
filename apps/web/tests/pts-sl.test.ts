@@ -15,3 +15,14 @@ assert.equal(ptsReview("", long, "SAFETY", "en").length, 1);
 assert.equal(ptsReview("", long, "TECHNICAL", "en").length, 0);
 assert.equal(ptsReview("must not", "", "TECHNICAL", "en").length, 0);
 assert.equal(ptsReview("must not", "ni treba", "TECHNICAL", "de").length, 0);
+
+// Synthetic cases only. Keep customer documents outside the repository.
+for (const [source, good, bad] of [
+  ["A filter must be used.", "Uporabiti je treba filter.", "Filter izboljša kakovost."],
+  ["A filter must be used.", "Uporaba filtra je obvezna.", "Priporočamo filter."],
+  ["A min. gap of 7 mm", "Razmik je vsaj 7 mm.", "Razmik je 7 mm."],
+  ["At least 7 mm", "Najmanjša razdalja je 7 mm.", "Razdalja je več kot 7 mm."],
+]) {
+  assert.deepEqual(ptsReview(source, good, "TECHNICAL", "en"), []);
+  assert.equal(ptsReview(source, bad, "TECHNICAL", "en").length, 1);
+}

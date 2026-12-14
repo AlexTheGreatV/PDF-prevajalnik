@@ -21,8 +21,12 @@ export function ptsReview(source: string, target: string, profile: Profile, lang
     hints.push("Preverite prepoved (must not). Izraz »ni treba« pomeni, da dejanje ni obvezno.");
   if (/\bneed\s+not\b/i.test(source) && /\bne sme|\bprepovedan/u.test(sl))
     hints.push("Preverite, ali je neobveznost (need not) postala prepoved.");
-  if (/\bat least\s+\d/i.test(source) && !/\b(vsaj|najmanj)\b|≥|ne manj kot/u.test(sl))
-    hints.push("Preverite spodnjo mejo (at least). Mejna vrednost je vključena.");
+  if (/\bmust\s+be\s+used\b/i.test(source)
+    && !/(?<!\p{L})(?:mora(?:m|š|te|mo|ta|jo)?|treba|obvezn\p{L}*|zahtevan\p{L}*)(?!\p{L})/u.test(sl))
+    hints.push("Preverite obveznost uporabe (must be used). Ali prevod jasno zahteva uporabo?");
+  if (/\b(?:at least\s+|(?:min\.|minimum)\s+(?:gap|distance|height|clearance)\s+of\s+)\d/i.test(source)
+    && !/(?<!\p{L})(?:vsaj|najmanj(?:š\p{L}*)?|minimaln\p{L}*)(?!\p{L})|≥|ne manj kot/u.test(sl))
+    hints.push("Preverite spodnjo mejo. Mejna vrednost je vključena.");
   if (/\bat most\s+\d/i.test(source) && !/\bnajveč(?!\p{L})|≤|ne več kot/u.test(sl))
     hints.push("Preverite zgornjo mejo (at most). Mejna vrednost je vključena.");
   if (/\bonly if\b/i.test(source) && !/(samo|le|zgolj|izključno)\s+(takrat,?\s+)?če/u.test(sl))
