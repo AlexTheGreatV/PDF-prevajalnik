@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 import { profiles, ptsReview, type Profile } from "../lib/pts-sl";
 import { sourceAwareQcLabel } from "../lib/ocr-review";
 import type { TranslationSegment } from "../lib/translation-types";
 
 export function GuidedTranslationReview({
-  segment, sourceLanguage, targetLanguage,
+  segment, sourceLanguage, targetLanguage, profile, setProfile,
   sourceWarning,
   position,
   total,
@@ -15,6 +15,8 @@ export function GuidedTranslationReview({
   onReview,
   onNext,
 }: {
+  profile: Profile;
+  setProfile: (value: Profile) => void;
   segment: TranslationSegment;
   sourceLanguage: string;
   targetLanguage: string;
@@ -25,7 +27,6 @@ export function GuidedTranslationReview({
   onReview: () => void;
   onNext: () => void;
 }) {
-  const [profile, setProfile] = useState<Profile>("TECHNICAL");
   const hints = targetLanguage === "sl"
     ? ptsReview(segment.source_text, segment.edited_translation, profile, sourceLanguage, segment.glossary_matches) : [];
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
@@ -50,7 +51,7 @@ export function GuidedTranslationReview({
       </label>
     </div>
     {targetLanguage === "sl" && <div>
-      <label>PTS-SL 1.0 · Profil pregleda{" "}
+      <label>PTS-SL 1.1 · Profil dokumenta{" "}
         <select value={profile} onChange={event => setProfile(event.target.value as Profile)}>
           {Object.entries(profiles).map(([id, [label]]) => <option key={id} value={id}>{label}</option>)}
         </select>

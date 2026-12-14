@@ -49,6 +49,8 @@ import {
 import { TranslationMemoryManager, type TranslationMemoryProposal } from "./translation-memory-manager";
 import { isTranslationUnitSegment } from "../lib/translation-units";
 import { determineGuidedStep, type WorkspaceMode } from "../lib/guided-workflow";
+import { PtsReport } from "./pts-report";
+import type { Profile } from "../lib/pts-sl";
 import { GuidedTranslationReview } from "./guided-translation-review";
 import type { PdfPreviewState } from "../lib/pdf-preview";
 
@@ -98,6 +100,7 @@ export function TranslationWorkspace({ analysis, ocrItems, sourceFile, mode, mis
     return () => controller.abort();
   }, []);
   const [filter, setFilter] = useState<TranslationFilter>("all");
+  const [ptsProfile, setPtsProfile] = useState<Profile>("TECHNICAL");
   const [guidedReviewIndex, setGuidedReviewIndex] = useState(0);
   const [qcFocusId, setQcFocusId] = useState<string | null>(null);
   useEffect(() => {
@@ -457,7 +460,17 @@ export function TranslationWorkspace({ analysis, ocrItems, sourceFile, mode, mis
             /></div>
           {isGlossarySnapshotStale(job, persistentGlossaryHash) && <p className="translation-warning">Glosar je bil po prevodu spremenjen. Obstoječi prevodi ostajajo nespremenjeni; za uporabo novega nabora izrecno znova pripravite prevod.</p>}
           {isTranslationMemorySnapshotStale(job, translationMemoryHash) && <p className="translation-warning">Prevajalski spomin je bil po pripravi opravila spremenjen. Odprti prevodi ostajajo nespremenjeni; nov posnetek se uporabi šele ob izrecni ponovni pripravi.</p>}
+          {job.target_language === "sl" && <PtsReport
+            key={job.created_at + (job.document_identity?.sha256 ?? job.source_filename)}
+            job={job} profile={ptsProfile} onProfile={setPtsProfile}
+            onOpen={id => {
+              setFilter("all");
+              setQcFocusId(id);
+              document.getElementById("translation-" + id)?.focus();
+            }}
+          />}
           {mode === "simple" && guidedSegment && <GuidedTranslationReview
+            profile={ptsProfile} setProfile={setPtsProfile}
             segment={guidedSegment}
             sourceLanguage={job.source_language}
             targetLanguage={job.target_language}

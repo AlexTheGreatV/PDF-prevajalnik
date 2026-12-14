@@ -1545,3 +1545,12 @@ pre {
 .reconstruction-counts { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 8px 16px; }
 .reconstruction-counts dd { margin: 0; overflow-wrap: anywhere; }
 @media (max-width: 700px) { .reconstruction-previews { grid-template-columns: minmax(0, 1fr); } }
+
+.pts-report { margin: 1rem 0; padding: 1rem; border: 1px solid #adbdca; border-radius: .6rem; background: white; color: #172f42; overflow-wrap: anywhere; min-width: 0; }
+.pts-report summary { cursor: pointer; font-weight: 650; }
+.pts-report[open] summary { margin-bottom: 1rem; }
+.pts-report select { max-width: 100%; padding: .45rem; }
+.pts-report fieldset { margin-top: 1rem; min-width: 0; }
+.pts-line { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem; margin: .8rem 0; }
+.pts-line input[type=number] { display: block; width: 6rem; padding: .4rem; }
+.pts-line input:invalid { outline: 2px solid #991b1b; }

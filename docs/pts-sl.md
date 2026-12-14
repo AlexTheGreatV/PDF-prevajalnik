@@ -60,3 +60,11 @@ Najprej varuj pomen in varnost, nato podatke in pogoje. Sledijo uporabnikova ter
 
 ## Podlaga in obseg
 [ASD-STE100, izdaja 9, pravili 5.1 in 5.2](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf#page=87) sta izhodišče za kratka navodila in izjemo za sočasna dejanja. Slovenski pragovi, profili, oznake in uteži so interne odločitve. Pri jezikovnih vprašanjih uporabi obstoječa navodila MOJ SSKJ. Navajaj samo dejansko preverjene vire.
+
+## PTS-SL 1.1 · Poročilo v spletnem vmesniku
+
+Pri prevodu v slovenščino odpri »Poročilo in ročno ocenjevanje«. Izbira profila velja za celoten prikaz. Števci označujejo število odsekov po vrstah opozoril. Isti odsek je lahko v več skupinah. Iz imenovalca so izvzeti preskočeni odseki in prazne strukturne celice. Analiza zajema prevedene in pregledane odseke z vidnim prevodom.
+
+Seznam daje prednost tehničnim blokadam in pomenskim opozorilom, nato ocenam pod 90, izrazju in slogu. Namigi so namenjeni ročni presoji. Gumb za odpiranje v urejevalniku pripelje do izbranega odseka. Poročilo ne spreminja stanja potrditve ali pravil za izvoz PDF.
+
+Za vsak odsek vpiši vseh sedem ocen od 0 do 100. Uteži so navedene v 13. sklopu. Povprečje je aritmetična sredina ocen vseh vključenih odsekov. Če ocena manjka, je prikazan pomišljaj. Sprememba vsebine prekine veljavnost prejšnje ocene za spremenjeni odsek. Ocene so začasne. Preden zapreš opravilo, izvozi posnetek v JSON. Poročilo vsebuje identifikatorje, ocene in opozorila, ki lahko vsebujejo izraze iz dokumenta. Obravnavaj ga enako zaupno kot prevod. Uvoz ocen ni podprt.
